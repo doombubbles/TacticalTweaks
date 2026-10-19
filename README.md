@@ -34,6 +34,8 @@ Incorporates a few things ported from Useful Utilities, a few of my old mods, an
   - Rates for 0/0/0, 1/0/0, 2/0/0 are .045, 0.45, .03 -> .045, .04, .03
 - Better Trojan (Default Off)
   - Makes Benjamin's Bloon Trojan use the real internal layer count for Bloons so that it no longer loses money.
+- Better Bloon Master Alchemist (Default Off)
+  - Transmuting a Bloon awards the cash you would've gotten from popping it
 - Better Monkey City (Default Off)
   - Makes the Monkey City income buff affect more things, including Lead to Gold, IMF Loan, Monkey-Nomics, Monkey Pirates, and similar effects.
 - Better Central Market (Default Off)
