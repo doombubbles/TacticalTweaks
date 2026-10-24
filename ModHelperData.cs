@@ -2,8 +2,8 @@ namespace TacticalTweaks;
 
 public static class ModHelperData
 {
-    public const string WorksOnVersion = "57.2";
-    public const string Version = "1.2.5";
+    public const string WorksOnVersion = "57.4";
+    public const string Version = "1.2.6";
     public const string Name = "Tactical Tweaks";
 
     public const string Description =

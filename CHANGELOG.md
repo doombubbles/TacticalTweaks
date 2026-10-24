@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.6] - 2026-10-23
+
+- Fixed Buffable Paragons for BTD6 v57
+
 ## [1.2.5] - 2026-10-19
 
 - Added Better Bloon Master Alchemist (Default Off), preserving pop cash when transmuting Bloons into Reds
@@ -103,7 +107,8 @@ All notable changes to this project will be documented in this file.
 
 - Initial Release
 
-[unreleased]: https://github.com/doombubbles/TacticalTweaks/compare/1.2.5...HEAD
+[unreleased]: https://github.com/doombubbles/TacticalTweaks/compare/1.2.6...HEAD
+[1.2.6]: https://github.com/doombubbles/TacticalTweaks/compare/1.2.5...1.2.6
 [1.2.5]: https://github.com/doombubbles/TacticalTweaks/compare/1.2.4...1.2.5
 [1.2.1]: https://github.com/doombubbles/tactical-tweaks/compare/1.2.0...1.2.1
 [1.2.0]: https://github.com/doombubbles/tactical-tweaks/compare/1.1.7...1.2.0

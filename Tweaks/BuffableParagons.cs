@@ -97,6 +97,74 @@ public class BuffableParagons : ToggleableTweak
         }
     }
 
+    private static bool IsParagonTower(Tower tower) => tower.towerModel.isParagon ||
+        tower.towerModel.isSubTower && tower.IsParentTowerAParagonRecursive(tower);
+
+    /// <summary>
+    /// IsParagonBased is inlined into the native buff application methods
+    /// Gotta use their supported paragon mutator path instead of relying on that hook
+    /// </summary>
+    [HarmonyPatch(typeof(Tower), nameof(Tower.AddMutator))]
+    internal static class Tower_AddMutator
+    {
+        [HarmonyPrefix]
+        internal static void Prefix(Tower __instance, ref bool isParagonMutator)
+        {
+            if (GetInstance<BuffableParagons>().Enabled && IsParagonTower(__instance))
+            {
+                isParagonMutator = true;
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(Tower), nameof(Tower.AddMutatorFromParent))]
+    internal static class Tower_AddMutatorFromParent
+    {
+        [HarmonyPrefix]
+        internal static bool Prefix(Tower __instance, BehaviorMutator mutator, int time, bool updateDuration,
+            bool applyMutation, bool onlyTimeoutWhenActive, bool useRoundTime, int roundsRemaining)
+        {
+            if (!GetInstance<BuffableParagons>().Enabled || !IsParagonTower(__instance)) return true;
+
+            __instance.AddParagonMutatorFromParent(mutator, time, updateDuration, applyMutation,
+                onlyTimeoutWhenActive, useRoundTime, roundsRemaining);
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(Tower), nameof(Tower.AddMutatorIncludeSubTowers))]
+    internal static class Tower_AddMutatorIncludeSubTowers
+    {
+        [HarmonyPrefix]
+        internal static bool Prefix(Tower __instance, BehaviorMutator mutator, int time, bool updateDuration,
+            bool applyMutation, bool onlyTimeoutWhenActive, bool useRoundTime, int roundsRemaining)
+        {
+            if (!GetInstance<BuffableParagons>().Enabled || !IsParagonTower(__instance)) return true;
+
+            __instance.AddParagonMutatorIncludeSubTowers(mutator, time, updateDuration, applyMutation,
+                onlyTimeoutWhenActive, useRoundTime, roundsRemaining);
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// The input UI separately rejects paragons, even when IsBanned accepts them
+    /// </summary>
+    [HarmonyPatch(typeof(TapTowerAbilityBehavior), nameof(TapTowerAbilityBehavior.GetCustomInputData))]
+    internal static class TapTowerAbilityBehavior_GetCustomInputData
+    {
+        [HarmonyPostfix]
+        internal static void Postfix(Il2CppSystem.Object __result)
+        {
+            if (!GetInstance<BuffableParagons>().Enabled) return;
+
+            if (__result.Is(out OverclockCIData data))
+            {
+                data.isParagonMode = true;
+            }
+        }
+    }
+
     /// <summary>
     /// Make Alchemists work
     /// </summary>
@@ -164,75 +232,4 @@ public class BuffableParagons : ToggleableTweak
         }
     }
 
-    /// <summary>
-    /// Make sure Paragon specific mutators still apply
-    /// </summary>
-    [HarmonyPatch(typeof(Tower), nameof(Tower.AddParagonMutator))]
-    internal static class Tower_AddParagonMutator
-    {
-        [HarmonyPrefix]
-        internal static bool Prefix(Tower __instance,
-            BehaviorMutator mutator,
-            int time,
-            bool updateDuration,
-            bool applyMutation,
-            bool onlyTimeoutWhenActive,
-            bool useRoundTime,
-            int roundsRemaining)
-        {
-            if (!GetInstance<BuffableParagons>().Enabled || !__instance.towerModel.isParagon) return true;
-
-            __instance.AddMutator(mutator, time: time, updateDuration: updateDuration,
-                applyMutation: applyMutation, onlyTimeoutWhenActive, useRoundTime, roundsRemaining: roundsRemaining);
-            return false;
-        }
-    }
-
-    /// <summary>
-    /// Make sure Paragon specific mutators still apply
-    /// </summary>
-    [HarmonyPatch(typeof(Tower), nameof(Tower.AddParagonMutatorFromParent))]
-    internal static class Tower_AddParagonMutatorFromParent
-    {
-        [HarmonyPrefix]
-        internal static bool Prefix(Tower __instance,
-            BehaviorMutator mutator,
-            int time,
-            bool updateDuration,
-            bool applyMutation,
-            bool onlyTimeoutWhenActive,
-            bool useRoundTime,
-            int roundsRemaining)
-        {
-            if (!GetInstance<BuffableParagons>().Enabled || !__instance.towerModel.isParagon) return true;
-
-            __instance.AddMutatorFromParent(mutator, time: time, updateDuration: updateDuration,
-                applyMutation: applyMutation, onlyTimeoutWhenActive, useRoundTime, roundsRemaining: roundsRemaining);
-            return false;
-        }
-    }
-
-    /// <summary>
-    /// Make sure Paragon specific mutators still apply
-    /// </summary>
-    [HarmonyPatch(typeof(Tower), nameof(Tower.AddParagonMutatorIncludeSubTowers))]
-    internal static class Tower_AddParagonMutatorIncludeSubTowers
-    {
-        [HarmonyPrefix]
-        internal static bool Prefix(Tower __instance,
-            BehaviorMutator mutator,
-            int time,
-            bool updateDuration,
-            bool applyMutation,
-            bool onlyTimeoutWhenActive,
-            bool useRoundTime,
-            int roundsRemaining)
-        {
-            if (!GetInstance<BuffableParagons>().Enabled || !__instance.towerModel.isParagon) return true;
-
-            __instance.AddMutatorIncludeSubTowers(mutator, time: time, updateDuration: updateDuration,
-                applyMutation: applyMutation, onlyTimeoutWhenActive, useRoundTime, roundsRemaining: roundsRemaining);
-            return false;
-        }
-    }
 }
