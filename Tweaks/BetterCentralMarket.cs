@@ -4,6 +4,7 @@ using BTD_Mod_Helper.Api.Enums;
 using BTD_Mod_Helper.Extensions;
 using HarmonyLib;
 using Il2CppAssets.Scripts.Models;
+using Il2CppAssets.Scripts.Models.Bloons.Behaviors;
 using Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors;
 using Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors;
 using Il2CppAssets.Scripts.Models.TowerSets;
@@ -96,9 +97,10 @@ public class BetterCentralMarket : ToggleableTweak
                 __result = true;
             }
 
-            foreach (var moabTakedown in model.GetDescendants<MoabTakedownModel>().AsIEnumerable())
+            foreach (var giveCashOnPop in model.GetDescendants<GiveCashOnPopModel>().AsIEnumerable())
             {
-                moabTakedown.multiplier *= multiplier;
+                giveCashOnPop.flatCashAmount *= multiplier;
+                giveCashOnPop.cashMultiplier *= multiplier;
                 __result = true;
             }
 

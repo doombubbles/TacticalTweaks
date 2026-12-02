@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.7] - 2026-12-01
+
+- Fixed for BTD6 v58
+- Removed Better Monkey City, as the vanilla Monkey City buff now covers all the income sources
+
 ## [1.2.6] - 2026-10-23
 
 - Fixed Buffable Paragons for BTD6 v57
@@ -107,7 +112,8 @@ All notable changes to this project will be documented in this file.
 
 - Initial Release
 
-[unreleased]: https://github.com/doombubbles/TacticalTweaks/compare/1.2.6...HEAD
+[unreleased]: https://github.com/doombubbles/TacticalTweaks/compare/1.2.7...HEAD
+[1.2.7]: https://github.com/doombubbles/TacticalTweaks/compare/1.2.6...1.2.7
 [1.2.6]: https://github.com/doombubbles/TacticalTweaks/compare/1.2.5...1.2.6
 [1.2.5]: https://github.com/doombubbles/TacticalTweaks/compare/1.2.4...1.2.5
 [1.2.1]: https://github.com/doombubbles/tactical-tweaks/compare/1.2.0...1.2.1

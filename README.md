@@ -36,8 +36,6 @@ Incorporates a few things ported from Useful Utilities, a few of my old mods, an
   - Makes Benjamin's Bloon Trojan use the real internal layer count for Bloons so that it no longer loses money.
 - Better Bloon Master Alchemist (Default Off)
   - Transmuting a Bloon awards the cash you would've gotten from popping it
-- Better Monkey City (Default Off)
-  - Makes the Monkey City income buff affect more things, including Lead to Gold, IMF Loan, Monkey-Nomics, Monkey Pirates, and similar effects.
 - Better Central Market (Default Off)
   - Makes the Central Market buff affect all non-Support towers' income generation not just Merchantmen.
 - Obyn Price Change (Default Off)
