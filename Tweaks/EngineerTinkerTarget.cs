@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using BTD_Mod_Helper.Api.Data;
 using BTD_Mod_Helper.Api.Enums;
 using BTD_Mod_Helper.Extensions;
 using Il2CppAssets.Scripts.Models;
@@ -7,18 +8,10 @@ using Il2CppAssets.Scripts.Models.Towers;
 using Il2CppAssets.Scripts.Models.Towers.Behaviors;
 using Il2CppAssets.Scripts.Models.Towers.TowerFilters;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
-using Il2CppNinjaKiwi.Localization;
-using TextTable = Il2CppSystem.Collections.Generic.Dictionary<string, string>;
 
 namespace TacticalTweaks.Tweaks;
 public class EngineerTinkerTarget : ToggleableTweak
 {
-    private const string Level4DescriptionKey = "Rosalia Level 4 Description";
-    private const string SubText = "Monkey Sub";
-    private const string EngineerText = "Engineer Monkey";
-
-    private static string? vanillaLevel4Description;
-
     protected override bool DefaultEnabled => false;
 
     public override string Description =>
@@ -28,8 +21,6 @@ public class EngineerTinkerTarget : ToggleableTweak
 
     public override void OnNewGameModel(GameModel gameModel)
     {
-        UpdateDescriptions();
-
         if (!Enabled) return;
 
         foreach (var rosalia in gameModel.GetTowersWithBaseId(TowerType.Rosalia).AsIEnumerable())
@@ -69,14 +60,6 @@ public class EngineerTinkerTarget : ToggleableTweak
         }
     }
 
-    public override void OnSaveSettings() => UpdateDescriptions();
-
-    public override void RegisterText(TextTable textTable)
-    {
-        base.RegisterText(textTable);
-        UpdateDescription(textTable);
-    }
-
     private void UpdateFilters(Il2CppReferenceArray<TowerFilterModel>? filters)
     {
         if (filters == null) return;
@@ -110,26 +93,13 @@ public class EngineerTinkerTarget : ToggleableTweak
             .ToArray();
     }
 
-    private void UpdateDescriptions()
+    private class Level4Description : ModTextOverride
     {
-        var localizationManager = LocalizationManager.Instance;
-        if (localizationManager == null) return;
+        public override string LocalizationKey => "Rosalia Level 4 Description";
 
-        UpdateDescription(localizationManager.defaultTable);
-        UpdateDescription(localizationManager.textTable);
-    }
-    private void UpdateDescription(TextTable? textTable)
-    {
-        if (textTable == null || !textTable.TryGetValue(Level4DescriptionKey, out var current)) return;
+        public override bool Active => GetInstance<EngineerTinkerTarget>().Enabled;
 
-        vanillaLevel4Description ??= current;
-        var vanilla = vanillaLevel4Description;
-        if (!vanilla.Contains(SubText)) return;
-
-        var replaced = vanilla.Replace(SubText, EngineerText);
-
-        if (current != vanilla && current != replaced) return;
-
-        textTable[Level4DescriptionKey] = Enabled ? replaced : vanilla;
+        public override string TextValue => OriginalText.Replace("Monkey Sub", "Engineer Monkey");
     }
 }
+
